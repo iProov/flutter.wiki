@@ -57,3 +57,21 @@ const options = Options(
 ### Rename `IProovEventProgress` to `IProovEventProcessing`
 
 `IProovEventProgress` is now renamed to `IProovEventProcessing` to better align with our other SDKs. Its properties and behavior remain unchanged.
+
+**Old API:***
+
+```dart
+if (event is IProovEventProgress) {
+  final progress = event.progress;
+  final message = event.message;
+}
+```
+
+**New API:***
+
+```dart
+if (event is IProovEventProcessing) {
+  final progress = event.progress;
+  final message = event.message;
+}
+```
