@@ -58,7 +58,7 @@ const options = Options(
 
 `IProovEventProgress` is now renamed to `IProovEventProcessing` to better align with our other SDKs. Its properties and behavior remain unchanged.
 
-**Old API:***
+**Old API:**
 
 ```dart
 if (event is IProovEventProgress) {
@@ -67,7 +67,7 @@ if (event is IProovEventProgress) {
 }
 ```
 
-**New API:***
+**New API:**
 
 ```dart
 if (event is IProovEventProcessing) {
