@@ -24,7 +24,9 @@ stream.listen((event) {
 });
 ```
 
-### Migrate `Options` to new structure
+### Changes to `Options`
+
+#### New structure
 
 `Options` are now built via `const` constructors rather than setting properties on a mutable object.
 
@@ -53,6 +55,10 @@ const options = Options(
             readyTintColor: Colors.green,
             progressBarColor: Colors.blue)));
 ```
+
+#### `NetworkOptions.certificates`
+
+The type of `NetworkOptions.certificates` (previously defined as `Options.network.certificates`) has been changed from `List<Int>` to `List<Uint8List>`.
 
 ### Rename `IProovEventProgress` to `IProovEventProcessing`
 
