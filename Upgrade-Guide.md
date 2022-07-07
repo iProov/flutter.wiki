@@ -75,3 +75,26 @@ if (event is IProovEventProcessing) {
   final message = event.message;
 }
 ```
+
+### Dart API Client
+
+For convenience, the Dart API client is now unbundled from the Example app and is available as a separate package, `iproov_api_client`.
+
+There are also some minor API changes to improve ergonomics and readability.
+
+**Old API:**
+
+```dart
+final apiClient = APIClient(baseUrl, apiKey, secret);
+```
+
+**New API:**
+```dart
+final apiClient = const APIClient(baseUrl: baseUrl, apiKey: apiKey, secret: secret);
+```
+
+### New SDK UI options
+
+There are various new UI options which have been added in the latest versions of the iOS & Android SDKs that are now available for use from Flutter.
+
+Consult the [CHANGELOG](https://github.com/iProov/flutter/blob/main/CHANGELOG.md) for further details.
