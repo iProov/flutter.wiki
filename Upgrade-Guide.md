@@ -1,3 +1,63 @@
+## Upgrading to v3.0
+
+### Cancelling the SDK
+
+An ongoing claim can be cancelled by cancelling the subscription to the `Stream<IProovEvent>` returned by IProov.
+
+```dart
+final stream = IProov.launch(streamingUrl: '< YOUR STREAMING URL', token: '< YOUR TOKEN >');
+
+final subscription = stream.listen((event) {
+  ...
+});
+
+subscription.cancel();
+```
+
+### Changes to `Options`
+
+#### New structure
+
+With the latest release of the native SDK for iOS and Android, a new UX/UI is provided. `Options` has been restructured accordingly, so some options have been renamed and others have been removed.
+
+**Old API:**
+
+```dart
+const options = Options(
+    ui: UiOptions(
+        title: 'Example',
+        floatingPromptEnabled: true,
+        genuinePresenceAssurance: GenuinePresenceAssuranceUiOptions(
+            autoStartDisabled: true,
+            notReadyTintColor: Colors.grey,
+            readyTintColor: Colors.green,
+            progressBarColor: Colors.blue)));
+```
+
+**New API:**
+
+```dart
+const options = Options(
+      filter: NaturalFilter(style: NaturalFilterStyle.clear),
+      title: 'Example',
+      titleTextColor: Colors.black,
+      promptTextColor: Colors.red,
+      promptRoundedCorners: true,
+      promptBackgroundColor: Colors.lightBlue,
+      surroundColor: Colors.grey,
+      genuinePresenceAssurance: GenuinePresenceAssuranceOptions(
+          readyOvalStrokeColor: Colors.purple,
+          notReadyOvalStrokeColor: Colors.brown
+      ),
+      livenessAssurance: LivenessAssuranceOptions(
+          ovalStrokeColor: Colors.purple,
+          completedOvalStrokeColor: Colors.white
+      ));
+```
+
+For more information on the new `Options`, check the documentation [here](https://github.com/iProov/flutter#options)
+
+
 ## Upgrading to v2.0
 
 ### Migrate from callback to `Stream<IProovEvent>`
