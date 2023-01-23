@@ -55,7 +55,9 @@ const options = Options(
       ));
 ```
 
-For more information on the new `Options`, check the documentation [here](https://github.com/iProov/flutter#options)
+For more information on the new `Options`, check the documentation [here](https://github.com/iProov/flutter#options).
+
+
 
 
 ## Upgrading to v2.0
