@@ -57,7 +57,11 @@ const options = Options(
 
 For more information on the new `Options`, check the documentation [here](https://github.com/iProov/flutter#options).
 
+### Streaming URL
 
+The SDK now streams over WebSockets instead of Socket.IO. In practice, this means that you should replace any references to `https://*.rp.secure.iproov.me` with `wss://*.rp.secure.iproov.me/ws` when passing the `streamingURL` parameter to `IProov.launch()`.
+
+Further guidance will be forthcoming in due course for any customers making use of reverse proxies. In the meantime, please [contact us](mailto:support@iproov.com) to discuss your requirements further.
 
 
 ## Upgrading to v2.0
