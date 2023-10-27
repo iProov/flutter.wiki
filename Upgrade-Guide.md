@@ -1,3 +1,25 @@
+## Upgrading to v4.0
+
+### Changes to Options
+
+In order to match the changes from the latest native SDKs, the options related to the `faceDetector` are no longer available. This includes the `faceDetector` option, and those related to the pose `maxPitch`, `maxYaw` and `maxRaw`.
+
+### Cancelling the SDK
+
+The method `iProov.cancel()` can be used to cancel an ongoing claim without canceling the subscription to the `Stream<IProovEvent>` returned by IProov.
+
+```dart
+final stream = IProov.launch(streamingUrl: '< YOUR STREAMING URL', token: '< YOUR TOKEN >');
+
+iProov.cancel();
+```
+
+The enum `IProov.Canceller` has now been renamed following U.S. English naming conventions to `IProov.Canceler`
+
+### Exceptions
+
+The `UserTimeout` exception has been added to `IProovException`. This exception is only reported on iOS.
+
 ## Upgrading to v3.0
 
 ### Cancelling the SDK
