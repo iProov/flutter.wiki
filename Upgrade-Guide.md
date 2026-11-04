@@ -1,3 +1,20 @@
+## Upgrading to v7.0
+
+### Changes to Options
+
+- Remove any use of `frame` on `IProovEventSuccess` and `IProovEventFailure`
+- Remove any use of `Options.orientation` and `Orientation`
+- Replace `Canceler.app` with `Canceler.integration`
+
+### Cancelling the SDK
+
+- `IProov.cancel()` now returns `Future<void>`: drop any use of its result, and call `IProov.isSessionActive()` to check whether a session is running
+- Remove any `catch` of `ListenerNotRegisteredException`
+- Raise the iOS deployment target to 16 and build with Xcode 26. On Android: minSdk 29, compileSdk 36, Kotlin 2.0.21, AGP 8.9.1 and JDK 17
+- The default `filter` is now `NaturalFilter`. To keep the old look, set `filter` to `LineDrawingFilter` explicitly
+- No changes are needed for Swift Package Manager: Flutter picks SPM or CocoaPods itself
+- The native upgrade notes for Android 12.0.0 and iOS 14.0.0 apply through the wrapper
+
 ## Upgrading to v4.0
 
 ### Changes to Options
